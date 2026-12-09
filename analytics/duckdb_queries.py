@@ -84,7 +84,7 @@ class LakehouseAnalytics:
 
         try:
             con = self._connect_duckdb_iceberg()
-            arrow_tbl = con.execute(sql, params).fetch_arrow_table()
+            arrow_tbl = con.execute(sql, params).to_arrow_table()
             con.close()
             return pl.from_arrow(arrow_tbl)
         except duckdb.Error as exc:
